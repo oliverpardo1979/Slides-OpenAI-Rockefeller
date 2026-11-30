@@ -14,11 +14,9 @@
 \setbeamercolor{structure}{fg=cjcblue}
 \setbeamercolor{frametitle}{fg=cjcblue}
 \setbeamercolor{title}{fg=cjcblue}
-\setbeamercolor{framesubtitle}{fg=cjcgray}
 \setbeamercolor{author in head/foot}{fg=white,bg=cjcblue}
 \setbeamercolor{date in head/foot}{fg=white,bg=cjcgray}
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
-\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{headline}{\vbox to 5mm{}}
 \setbeamerfont{itemize/enumerate body}{size=\large}
@@ -30,9 +28,9 @@
       \scriptsize\insertframenumber/\inserttotalframenumber
     \end{beamercolorbox}}}
 \setbeamertemplate{itemize item}{\raisebox{.26ex}{\textcolor{cjcblue}{\rule{1.45mm}{1.45mm}}}}
-\newenvironment{talkpoints}{%
-  \vspace{6mm}\begin{minipage}{.94\textwidth}\raggedright
-  \begin{itemize}\setlength{\itemsep}{4.4mm}%
+\newenvironment{talkpoints}[1][\textwidth]{%
+  \begin{minipage}{#1}\raggedright
+  \begin{itemize}\setlength{\itemsep}{2.2mm}%
 }{\end{itemize}\end{minipage}\par}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
 \hypersetup{colorlinks=true,urlcolor=cjcblue,linkcolor=cjcblue,
@@ -41,21 +39,6 @@
 \urlstyle{same}
 \newcommand{\cjcbar}{\textcolor{cjcyellow}{\rule{.18\textwidth}{1.6pt}}\hspace{.3em}%
   \textcolor{cjcblue}{\rule{.72\textwidth}{1.6pt}}}
-\setbeamercolor{demo example}{fg=black,bg=cjcblue!5!white}
-\newcommand{\demolabel}[1]{{\small\bfseries\color{cjcblue}#1\par}\vspace{1mm}}
-\newcommand{\flowarrow}{%
-  \begin{pgfpicture}
-    \pgfsetstrokecolor{cjcblue}\pgfsetlinewidth{.65pt}
-    \pgfpathmoveto{\pgfpoint{0pt}{3pt}}\pgfpathlineto{\pgfpoint{8pt}{3pt}}
-    \pgfpathmoveto{\pgfpoint{5pt}{5.5pt}}\pgfpathlineto{\pgfpoint{8pt}{3pt}}
-    \pgfpathlineto{\pgfpoint{5pt}{.5pt}}\pgfusepath{stroke}
-  \end{pgfpicture}}
-\newenvironment{featurepoints}{%
-  \vspace{2.4mm}\begin{minipage}{.86\textwidth}\raggedright
-  \begin{itemize}\setlength{\itemsep}{3.7mm}%
-}{\end{itemize}\end{minipage}\par}
-\newcommand{\feature}[2]{\item {\large\bfseries #1\par}\vspace{.5mm}{\normalsize #2\par}}
-
 \begin{document}
 \setbeamerfont{frametitle}{size=\Large,series=\bfseries}
 \section{Presentation}
@@ -100,88 +83,63 @@
 
 \subsection{Problem and solution}
 \begin{frame}[t]{Problem and solution}
+  \vspace{4mm}
   \begin{talkpoints}
-    \item Owners and workers face low or unstable earnings. Lasting poverty reduction requires higher productivity.
-    \item AI could raise microbusiness productivity. Fragmented records and uneven digital skills limit its use.
-    \item Public and private partners would help owners and workers co-design tools, use them independently and scale what works.
+    \item Microbusiness owners and workers often face low or unstable earnings.
+    \item Lasting poverty reduction requires higher productivity.
+    \item Fragmented records and uneven digital skills limit the productivity gains AI could bring.
+    \item Public and private partners would help owners and workers co-design reusable AI tools they can use independently.
   \end{talkpoints}
 \end{frame}
 
 \subsection{Demonstration}
 \begin{frame}[t,label=demonstration]{Demonstration}
-  \framesubtitle{One owner wants to choose a product change to test}
-  \vspace{.8mm}
-  \begin{itemize}
-    \item \normalsize Javeriana's accounting clinic helps owners organize their records. Owners and mentors use these and, with consent, Bogotá's \href{https://desarrolloeconomico.gov.co/dime/}{DIME business assessment} to identify needs.
-  \end{itemize}
-  \vspace{1.8mm}
-  \begin{beamercolorbox}[wd=\textwidth,sep=2mm]{demo example}
-    \begin{minipage}{\dimexpr\textwidth-4mm\relax}
-    \vspace*{1mm}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{.362\linewidth}
-        \demolabel{Fictitious customer comments}
-        {\small ``I need a smaller size.''\par
-        ``Could you make it smaller?''\par
-        ``I'd like another color.''\par}
-      \end{column}
-      \begin{column}{.035\linewidth}\centering\flowarrow\end{column}
-      \begin{column}{.24\linewidth}
-        \demolabel{Tool output}
-        {\small Smaller size (2)\par Another color (1)\par}
-      \end{column}
-      \begin{column}{.035\linewidth}\centering\flowarrow\end{column}
-      \begin{column}{.278\linewidth}
-        \demolabel{Owner's decision}
-        {\small Check the two size requests. Test a smaller version.\par}
-      \end{column}
-    \end{columns}
-    \vspace*{.7mm}
-    \end{minipage}
-  \end{beamercolorbox}
-  \vspace{2.5mm}
-  \begin{minipage}{.72\textwidth}\raggedright
-    \begin{itemize}
-      \item {\normalsize\bfseries Three six-month cycles\par}
-        \vspace{.6mm}{\small Owners practice with a mentor and identify needs they share. The team adapts the tool. The next cohort tests it again before it reaches more businesses.\par}
-    \end{itemize}
-  \end{minipage}
+  \vspace{.6mm}
+  \begin{talkpoints}
+    \item Owners organize their records with Javeriana's \href{https://www.javeriana.edu.co/consultorio-contable/laboratorio}{accounting clinic}.
+    \item With consent, mentors identify needs using Bogotá's \href{https://desarrolloeconomico.gov.co/dime/}{DIME assessment}.
+  \end{talkpoints}
+  \vspace{1.6mm}
+  {\centering\normalsize
+    \begin{tabular}{@{}p{.48\textwidth}@{\hspace{4mm}}p{.40\textwidth}@{}}
+      \toprule
+      \textbf{Fictitious customer comments} & \textbf{Proposed tool output} \\
+      \midrule
+      ``I need a smaller size.''\newline ``Could you make it smaller?''
+        & 2 requests for a smaller size \\[1mm]
+      ``I'd like another color.'' & 1 request for another color \\
+      \bottomrule
+    \end{tabular}\par}
+  \vspace{1.3mm}
+  \begin{talkpoints}
+    \item With a mentor, the owner uses the counts to choose a smaller size to test.
+    \item In three six-month cycles, owners help adapt the tool to shared needs.
+    \item The next cohort tests each revision before wider use.
+  \end{talkpoints}
 \end{frame}
 
 \subsection{Technical architecture and AI models}
 \begin{frame}[t]{Technical architecture and AI models}
-  \framesubtitle{CAOBA would build three or four reusable tools on one platform}
-  \begin{featurepoints}
-    \feature{Input and storage}{Owners submit records through a mobile-friendly web app. Javeriana keeps each firm's case separate in PostgreSQL.}
-    \feature{AI model}{The app would call a frontier model through OpenAI's API to interpret records. Here it groups requests and flags unclear comments. The model version is undecided.}
-    \feature{Review and decision}{The owner and mentor check each group against the comments.\\
-      Code counts the requests. The owner chooses what to test.}
-  \end{featurepoints}
+  \vspace{2mm}
+  \begin{talkpoints}
+    \item Owners would submit records through a mobile web app shared by three or four reusable tools.
+    \item Javeriana would keep each business's records separate in PostgreSQL.
+    \item Through OpenAI's API, a frontier model would group similar customer comments and flag unclear requests.
+    \item The app would count requests after the owner checks each group against the comments.
+    \item CAOBA would test the models on records in Colombian Spanish before choosing a version.
+  \end{talkpoints}
 \end{frame}
 
 \subsection{What has been tested and what we will test}
 \begin{frame}[t]{What has been tested and what we will test}
-  \framesubtitle{The new tools are at the design stage. CAOBALAB is a candidate for reuse.}
-  \vspace{.4mm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.46\textwidth}\raggedright
-      {\large\bfseries\color{cjcblue}What exists today\par}\vspace{.9mm}
-      \begin{itemize}\setlength{\itemsep}{1.7mm}
-        \item {\normalsize CAOBA's \href{https://www.alianzacaoba.co/copia-de-mejorado-coeficiente-analiti-1}{Coeficiente Analítico}
-          reports on each firm's data capabilities and suggests improvements.\par}
-        \item {\normalsize Its \href{https://www.alianzacaoba.co/aprendizaje}{Ruta de Aprendizaje}
-          offers 22 courses on data and technology.\par}
-        \item {\normalsize In its demo, \href{https://caobalab.co/}{CAOBALAB} accepts a file, runs a model and shows the result.\par}
-      \end{itemize}
-    \end{column}
-    \begin{column}{.50\textwidth}\raggedright
-      {\large\bfseries\color{cjcblue}What we will test\par}\vspace{.9mm}
-      \begin{itemize}\setlength{\itemsep}{1.7mm}
-        \item {\normalsize\textbf{Accuracy.} Compare the tool's groups and counts with advisers' answers, first on fictitious cases, then on authorized records.\par}
-        \item {\normalsize\textbf{Independent use.} Can a new user choose a change and point to the comments behind it without help?\par}
-      \end{itemize}
-    \end{column}
-  \end{columns}
+  \vspace{2mm}
+  \begin{talkpoints}
+    \item CAOBA's \href{https://www.alianzacaoba.co/copia-de-mejorado-coeficiente-analiti-1}{Coeficiente Analítico} assesses data capabilities and its \href{https://www.alianzacaoba.co/aprendizaje}{Ruta de Aprendizaje} offers 22 courses.
+    \item \href{https://caobalab.co/}{CAOBALAB} already accepts a file, runs a model and displays the result.
+    \item The tool for customer comments is still a concept and could run on CAOBALAB.
+    \item We will compare the tool's groups and counts with advisers' results, first on fictitious comments, then on authorized records.
+    \item We will test whether new owners can independently use the comments to choose and justify a product change.
+  \end{talkpoints}
 \end{frame}
 
 \end{document}
