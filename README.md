@@ -1,40 +1,13 @@
-# Slides: OpenAI–Rockefeller / Cities Deliver
+# Bogotá District Business Mentoring with AI for Economic Mobility
 
-Presentación Beamer en inglés para un video de aproximadamente cuatro minutos. Siete diapositivas, un narrador visible y un ejemplo ilustrativo de una panadería. El archivo principal de Overleaf es `main.tex`.
+Presentación Seed de Cities Deliver de Oliver Pardo, Centro Javeriano de Competitividad.
 
-- [`main.pdf`](main.pdf): presentación para mostrar durante la grabación.
-- [`main.tex`](main.tex): código editable en LaTeX.
-- [`narration-en.md`](narration-en.md): guion completo, dividido por diapositiva.
-- [`SOURCES.md`](SOURCES.md): fuentes y límites de las afirmaciones.
+- [Presentación en PDF](main.pdf)
+- [Fuente de la presentación en LaTeX](main.tex)
+- [Fuentes de la presentación](SOURCES.md)
 
-## Grabar
+La portada y las instituciones participantes preceden las cuatro secciones del video. La demostración utiliza tres comentarios ficticios. Las dos láminas siguientes muestran cómo se produciría el resultado y cómo se comprobaría su calidad. [Pregunta 38](https://citiesdeliver.rockefellerfoundation.org/docs/RFNPrograms/CitiesDeliver_ScreeningandRound1Proposal.pdf#page=6) · [Preguntas frecuentes, sección 6](https://citiesdeliver.rockefellerfoundation.org/docs/RFNPrograms/Cities%20Deliver_Updated%20FAQs%20November%202026%20%282%29.pdf#page=6)
 
-1. Abrir `main.pdf` a pantalla completa.
-2. En Loom, seleccionar pantalla, cámara y micrófono. Para mostrar un PDF, usar la aplicación de escritorio: la extensión de Chrome tiene restricciones para la cámara sobre PDFs.
-3. Colocar la cámara en la esquina inferior derecha. Todas las diapositivas reservan esa zona sin contenido. Usar una burbuja pequeña o mediana, dentro de aproximadamente el 19 % derecho y el 35 % inferior de la pantalla.
-4. Hacer una prueba breve de sonido y comprobar que la cámara aparece en la grabación. Grabar sentado, en un lugar silencioso y con iluminación frontal.
-5. Narrar el guion con pausas naturales. La introducción del problema y la solución debe durar como máximo 30 segundos. El video completo no puede superar cinco minutos.
-6. Revisar el video y el acceso al enlace antes de enviarlo.
+## Edición
 
-No se necesitan los videos anteriores ni intervenciones adicionales. Una intervención de la decana es opcional y tendría que sustituir parte del cierre, manteniendo la duración total. No mostrar el guion ni notificaciones en la pantalla grabada.
-
-## Compilar
-
-En Overleaf: mantener `main.tex` como documento principal y compilar con **pdfLaTeX**. También es compatible con XeLaTeX y Tectonic.
-
-```sh
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-```
-
-Alternativa:
-
-```sh
-tectonic main.tex
-```
-
-El PDF está en formato 16:9. El código usa TeX Gyre Heros, diagramas vectoriales de TikZ y cuatro logos institucionales ya utilizados en los materiales del proyecto. No requiere fuentes particulares de Windows ni conexión a servicios externos para el contenido.
-
-## Alcance
-
-Los números de la panadería son ficticios y el flujo es un diseño conceptual, no una demostración de software ya desplegado. El promedio de participantes por empresa sirve para estimar alcance; no constituye un cupo obligatorio por empresa. La versión concreta del modelo y los controles de retención del proveedor se seleccionarán y verificarán antes del uso con datos reales. Las mejoras antes/después, por sí solas, no prueban impacto causal.
+Compila `main.tex` con `tectonic main.tex` o ejecuta `pdflatex main.tex` dos veces. Conserva la carpeta `assets` al lado. La presentación utiliza la plantilla Beamer académica en formato 16:9. [Repositorio de la presentación](https://github.com/oliverpardo1979/Slides-OpenAI-Rockefeller)

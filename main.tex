@@ -1,175 +1,187 @@
-% Compile with pdfLaTeX (Overleaf), XeLaTeX, or Tectonic.
-% Recording layout: keep x >= 25.4 cm, y >= 11.0 cm clear for the camera.
-% All bakery quantities below are fictitious illustrations, not pilot results.
+% Cities Deliver, Seed application video. Compile with pdfLaTeX twice or Tectonic.
+% Leave the bottom-right corner above the footer available for Oliver's camera.
 \documentclass[aspectratio=169,11pt]{beamer}
-\geometry{paperwidth=320mm,paperheight=180mm}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
 \usepackage[T1]{fontenc}
-\usepackage{tgheros}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{graphicx}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usepackage{lmodern,graphicx,amsmath,booktabs}
+\graphicspath{{assets/}{assets/captures/}}
+\usetheme{default}
+\definecolor{cjcblue}{HTML}{1F5EA8}
+\definecolor{cjcgray}{HTML}{4A4A4A}
+\definecolor{cjcyellow}{HTML}{F2C400}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=cjcblue}
+\setbeamercolor{frametitle}{fg=cjcblue}
+\setbeamercolor{title}{fg=cjcblue}
+\setbeamercolor{framesubtitle}{fg=cjcgray}
+\setbeamercolor{author in head/foot}{fg=white,bg=cjcblue}
+\setbeamercolor{date in head/foot}{fg=white,bg=cjcgray}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{headline}{}
-\setbeamertemplate{footline}{}
-\setbeamercolor{normal text}{fg=Navy,bg=white}
-\definecolor{Navy}{HTML}{002B49}
-\definecolor{Blue}{HTML}{0068A8}
-\definecolor{Gold}{HTML}{EAAA00}
-\definecolor{Muted}{HTML}{526878}
-\definecolor{Pale}{HTML}{EAF2F6}
-\hypersetup{pdftitle={Business Mentoring with AI for Economic Mobility in Bogota},pdfauthor={Oliver Pardo, Pontificia Universidad Javeriana}}
-
-% Coordinates are centimetres from the upper-left corner.
-\newcommand{\txt}[6]{%
-  \pgfmathsetmacro{\leading}{#4*1.22}%
-  \node[anchor=north west,inner sep=0pt,text width=#3cm,align=left,
-    font=\sffamily\fontsize{#4}{\leading}\selectfont,text=#5]
-    at ([xshift=#1cm,yshift=-#2cm]current page.north west) {#6};}
-\newcommand{\panel}[5]{\fill[#5]
-  ([xshift=#1cm,yshift=-#2cm]current page.north west)
-  rectangle ++(#3cm,-#4cm);}
-\newcommand{\base}[3]{%
-  \panel{0}{0}{0.23}{18}{Navy}\panel{0.23}{0}{0.06}{18}{Gold}
-  \txt{1.3}{0.75}{28.8}{15}{Blue}{\bfseries #2}
-  \txt{1.3}{2.0}{28.6}{32}{Navy}{\bfseries #3}
-  \txt{1.3}{17.0}{22.5}{12}{Muted}{Cities Deliver \enspace / \enspace Proposed Seed pilot \enspace / \enspace Concept stage}
-  \txt{23.6}{17.0}{1}{12}{Muted}{#1/7}
-  \ifdefined\ShowCameraGuide
-    \draw[Gold,dashed,line width=1pt] ([xshift=25.4cm,yshift=-11cm]current page.north west) rectangle ++(6cm,-6.4cm);
-  \fi}
-\newcommand{\sources}[1]{\txt{1.3}{16.25}{23.3}{11}{Muted}{#1}}
-\newcommand{\flowarrow}[4]{\draw[-{Stealth[length=4mm,width=3mm]},line width=1.7pt,Blue]
-  ([xshift=#1cm,yshift=-#2cm]current page.north west) --
-  ([xshift=#3cm,yshift=-#4cm]current page.north west);}
+\setbeamertemplate{headline}{\vbox to 5mm{}}
+\setbeamerfont{itemize/enumerate body}{size=\large}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1.1ex]{author in head/foot}\strut
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1.1ex,leftskip=1em]{date in head/foot}%
+      \scriptsize\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}}}
+\setbeamertemplate{itemize item}{\raisebox{.26ex}{\textcolor{cjcblue}{\rule{1.45mm}{1.45mm}}}}
+\newenvironment{talkpoints}{%
+  \vspace{6mm}\begin{minipage}{.94\textwidth}\raggedright
+  \begin{itemize}\setlength{\itemsep}{4.4mm}%
+}{\end{itemize}\end{minipage}\par}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\hypersetup{colorlinks=true,urlcolor=cjcblue,linkcolor=cjcblue,
+  pdftitle={Bogotá District Business Mentoring with AI for Economic Mobility},
+  pdfauthor={Oliver Pardo, Pontificia Universidad Javeriana}}
+\urlstyle{same}
+\newcommand{\cjcbar}{\textcolor{cjcyellow}{\rule{.18\textwidth}{1.6pt}}\hspace{.3em}%
+  \textcolor{cjcblue}{\rule{.72\textwidth}{1.6pt}}}
+\setbeamercolor{demo example}{fg=black,bg=cjcblue!5!white}
+\newcommand{\demolabel}[1]{{\small\bfseries\color{cjcblue}#1\par}\vspace{1mm}}
+\newcommand{\flowarrow}{%
+  \begin{pgfpicture}
+    \pgfsetstrokecolor{cjcblue}\pgfsetlinewidth{.65pt}
+    \pgfpathmoveto{\pgfpoint{0pt}{3pt}}\pgfpathlineto{\pgfpoint{8pt}{3pt}}
+    \pgfpathmoveto{\pgfpoint{5pt}{5.5pt}}\pgfpathlineto{\pgfpoint{8pt}{3pt}}
+    \pgfpathlineto{\pgfpoint{5pt}{.5pt}}\pgfusepath{stroke}
+  \end{pgfpicture}}
+\newenvironment{featurepoints}{%
+  \vspace{2.4mm}\begin{minipage}{.86\textwidth}\raggedright
+  \begin{itemize}\setlength{\itemsep}{3.7mm}%
+}{\end{itemize}\end{minipage}\par}
+\newcommand{\feature}[2]{\item {\large\bfseries #1\par}\vspace{.5mm}{\normalsize #2\par}}
 
 \begin{document}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\section{Presentation}
 
-% 1. Problem and solution: finish this overview within 30 seconds.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{1}{BOGOTÁ, COLOMBIA}{}
-  \node[anchor=north west,inner sep=0] at ([xshift=1.3cm,yshift=-1.8cm]current page.north west)
-    {\includegraphics[width=5.2cm,height=1.9cm,keepaspectratio]{assets/javeriana.png}};
-  \node[anchor=north west,inner sep=0] at ([xshift=8.1cm,yshift=-1.8cm]current page.north west)
-    {\includegraphics[width=6.4cm,height=1.9cm,keepaspectratio]{assets/competitiveness.png}};
-  \node[anchor=north west,inner sep=0] at ([xshift=16.5cm,yshift=-1.8cm]current page.north west)
-    {\includegraphics[width=4.1cm,height=1.9cm,keepaspectratio]{assets/caoba.png}};
-  \node[anchor=north west,inner sep=0] at ([xshift=23.2cm,yshift=-1.8cm]current page.north west)
-    {\includegraphics[width=6.9cm,height=1.9cm,keepaspectratio]{assets/accounting.png}};
-  \txt{1.3}{5.0}{28.4}{39}{Navy}{\bfseries Business mentoring with AI\par for economic mobility in Bogotá}
-  \txt{1.3}{9.2}{26.2}{25}{Blue}{Human advice + AI applied to each business}
-  \txt{1.3}{11.3}{22.9}{23}{Navy}{For owners and workers with low or unstable incomes.}
-  \txt{1.3}{13.6}{23}{20}{Muted}{Oliver Pardo\par Pontificia Universidad Javeriana\par Proposed city partner: Secretariat of Economic Development}
-\end{tikzpicture}
+\subsection{Title and presenter}
+\begin{frame}[t]
+  \vspace*{1mm}
+  \includegraphics[height=1.35cm]{competitiveness.png}\par
+  \vspace{3mm}
+  {\small\color{cjcgray}Cities Deliver / Seed\par}
+  \vspace{.8mm}\cjcbar\par\vspace{1.9mm}
+  {\LARGE\bfseries\color{cjcblue}Bogotá District Business Mentoring\\
+    with AI for Economic Mobility\par}
+  \vspace{4mm}
+  {\large\bfseries Oliver Pardo\par}
+  \vspace{.5mm}{\normalsize Director, Javeriana Center for Competitiveness\par}
 \end{frame}
 
-% 2. A concrete user journey, not an institutional introduction.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{2}{ILLUSTRATIVE BAKERY CASE: THE BUSINESS QUESTION}{The owner and adviser start with a real task}
-  \txt{1.3}{4.8}{28.0}{30}{Navy}{``I often have bread left over.\par How can I reduce it without losing sales?''}
-  \panel{1.3}{8.5}{8.1}{2.4}{Pale}
-  \panel{11.6}{8.5}{8.1}{2.4}{Pale}
-  \panel{21.9}{8.5}{8.1}{2.4}{Pale}
-  \txt{1.8}{9.05}{7.1}{23}{Navy}{Notebook photos}
-  \txt{12.1}{9.05}{7.1}{23}{Navy}{Spreadsheets}
-  \txt{22.4}{9.05}{7.1}{23}{Navy}{Cost information}
-  \txt{1.3}{12.1}{23.1}{23}{Blue}{Start from selected, authorized records.}
-  \txt{1.3}{13.7}{23.1}{23}{Navy}{Adapt support to business needs and digital skills.}
-  \sources{Design illustration using fictitious information. No participant data or pilot results.}
-\end{tikzpicture}
+\subsection{Participating institutions}
+\begin{frame}[t]{Participating institutions}
+  \vspace{3.5mm}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.58\textwidth}
+      \centering
+      \href{https://www.alianzacaoba.co/}{\includegraphics[height=1.65cm]{caoba.png}}\par
+      \vspace{4.5mm}
+      \begin{minipage}[c]{.47\linewidth}\centering
+        \href{https://www.javeriana.edu.co/consultorio-contable/laboratorio}{\includegraphics[height=1.92cm]{accounting.png}}%
+      \end{minipage}\hfill
+      \begin{minipage}[c]{.47\linewidth}\centering
+        \href{https://www.javeriana.edu.co/centro-competitividad/quienes-somos1}{\includegraphics[height=1.92cm]{competitiveness.png}}%
+      \end{minipage}
+    \end{column}
+    \begin{column}{.018\textwidth}\centering
+      \textcolor{cjcblue!25!white}{\rule{.45pt}{4.05cm}}
+    \end{column}
+    \begin{column}{.37\textwidth}\centering
+      \href{https://desarrolloeconomico.gov.co/}{\includegraphics[width=.97\linewidth]{sdde.png}}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-% 3. Multimodal interpretation and clarification; code owns the arithmetic.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{3}{ILLUSTRATIVE BAKERY CASE: A CHECKED OUTPUT}{AI asks, people verify, and code calculates}
-  \txt{1.3}{4.7}{8.2}{20}{Blue}{\bfseries AI READS AND ASKS}
-  \txt{11.6}{4.7}{8.2}{20}{Blue}{\bfseries OWNER CONFIRMS}
-  \txt{21.9}{4.7}{8.2}{20}{Blue}{\bfseries CODE CALCULATES}
-  \txt{1.3}{6.2}{8.1}{24}{Navy}{``Are these figures\par from the same day?''}
-  \txt{11.6}{6.2}{8.1}{24}{Navy}{100 rolls baked\par 80 sold\par 20 unsold}
-  \txt{21.9}{6.1}{8.1}{42}{Navy}{\bfseries 20\%}
-  \txt{21.9}{8.2}{8.1}{23}{Muted}{unsold share}
-  \flowarrow{9.8}{7.4}{11.0}{7.4}
-  \flowarrow{20.1}{7.4}{21.3}{7.4}
-  \txt{1.3}{11.5}{23.1}{24}{Blue}{A traceable answer: $20\div100=20\%$.}
-  \txt{1.3}{13.2}{23.1}{23}{Navy}{The adviser checks what the result means\par before recommending an action.}
-  \sources{Fictitious worked example. This is a proposed interaction, not a running application.}
-\end{tikzpicture}
+\subsection{Problem and solution}
+\begin{frame}[t]{Problem and solution}
+  \begin{talkpoints}
+    \item Owners and workers face low or unstable earnings. Lasting poverty reduction requires higher productivity.
+    \item AI could raise microbusiness productivity. Fragmented records and uneven digital skills limit its use.
+    \item Public and private partners would help owners and workers co-design tools, use them independently and scale what works.
+  \end{talkpoints}
 \end{frame}
 
-% 4. Action remains human; learning reaches owners and workers.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{4}{ILLUSTRATIVE BAKERY CASE: ACTION AND LEARNING}{The adviser and owner agree on a small trial}
-  \txt{1.3}{4.9}{13.2}{22}{Blue}{\bfseries BUSINESS ACTION}
-  \txt{16.8}{4.9}{13.2}{22}{Blue}{\bfseries APPLIED AI LEARNING}
-  \txt{1.3}{6.6}{12.9}{28}{Navy}{Try a smaller batch.}
-  \txt{1.3}{8.5}{12.9}{23}{Muted}{Check demand, costs\par and staffing first.}
-  \txt{16.8}{6.6}{13.2}{28}{Navy}{Owners and workers\par practise with their records.}
-  \txt{16.8}{9.0}{13.2}{23}{Muted}{Question and verify AI outputs.}
-  \txt{1.3}{12.1}{23.1}{23}{Blue}{Follow the trial: unsold units and operating surplus.}
-  \txt{1.3}{13.9}{23.1}{23}{Navy}{The entrepreneur approves the action.}
-  \sources{Illustrative trial; expected improvements remain hypotheses to test.}
-\end{tikzpicture}
+\subsection{Demonstration}
+\begin{frame}[t,label=demonstration]{Demonstration}
+  \framesubtitle{One owner wants to choose a product change to test}
+  \vspace{.8mm}
+  \begin{itemize}
+    \item \normalsize Javeriana's accounting clinic helps owners organize their records. Owners and mentors use these and, with consent, Bogotá's \href{https://desarrolloeconomico.gov.co/dime/}{DIME business assessment} to identify needs.
+  \end{itemize}
+  \vspace{1.8mm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=2mm]{demo example}
+    \begin{minipage}{\dimexpr\textwidth-4mm\relax}
+    \vspace*{1mm}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.362\linewidth}
+        \demolabel{Fictitious customer comments}
+        {\small ``I need a smaller size.''\par
+        ``Could you make it smaller?''\par
+        ``I'd like another color.''\par}
+      \end{column}
+      \begin{column}{.035\linewidth}\centering\flowarrow\end{column}
+      \begin{column}{.24\linewidth}
+        \demolabel{Tool output}
+        {\small Smaller size (2)\par Another color (1)\par}
+      \end{column}
+      \begin{column}{.035\linewidth}\centering\flowarrow\end{column}
+      \begin{column}{.278\linewidth}
+        \demolabel{Owner's decision}
+        {\small Check the two size requests. Test a smaller version.\par}
+      \end{column}
+    \end{columns}
+    \vspace*{.7mm}
+    \end{minipage}
+  \end{beamercolorbox}
+  \vspace{2.5mm}
+  \begin{minipage}{.72\textwidth}\raggedright
+    \begin{itemize}
+      \item {\normalsize\bfseries Three six-month cycles\par}
+        \vspace{.6mm}{\small Owners practice with a mentor and identify needs they share. The team adapts the tool. The next cohort tests it again before it reaches more businesses.\par}
+    \end{itemize}
+  \end{minipage}
 \end{frame}
 
-% 5. Proposed architecture, aligned with the written proposal.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{5}{PROPOSED TECHNICAL ARCHITECTURE}{The application connects people, records and AI}
-  \panel{1.3}{4.7}{6.0}{5.3}{Pale}
-  \panel{8.7}{4.7}{11.7}{5.3}{Navy}
-  \panel{21.8}{4.7}{8.2}{5.3}{Pale}
-  \txt{1.8}{5.5}{5.0}{24}{Navy}{\bfseries Participant\par and adviser}
-  \txt{1.8}{8.0}{5.0}{21}{Muted}{Human review}
-  \txt{9.2}{5.4}{10.7}{25}{white}{\bfseries Javeriana's web app}
-  \txt{9.2}{7.1}{10.7}{22}{white}{Business records\par Verified reference material\par Tested calculation tools}
-  \txt{22.3}{5.4}{7.2}{25}{Navy}{\bfseries OpenAI frontier\par model via API}
-  \txt{22.3}{7.9}{7.2}{21}{Muted}{Interpret, clarify,\par prepare options}
-  \flowarrow{7.5}{7.1}{8.4}{7.1}
-  \flowarrow{8.4}{7.7}{7.5}{7.7}
-  \flowarrow{20.6}{7.1}{21.5}{7.1}
-  \flowarrow{21.5}{7.7}{20.6}{7.7}
-  \txt{1.3}{11.2}{23.1}{22}{Navy}{Javeriana controls access and stores encrypted records.}
-  \txt{1.3}{12.8}{23.1}{22}{Navy}{Only authorized, task-specific inputs go to the model.}
-  \txt{1.3}{14.4}{23.1}{22}{Blue}{The Secretariat receives aggregate results by default.}
-  \sources{Proposed design. Model version and provider retention controls require pre-deployment testing and review.}
-\end{tikzpicture}
+\subsection{Technical architecture and AI models}
+\begin{frame}[t]{Technical architecture and AI models}
+  \framesubtitle{CAOBA would build three or four reusable tools on one platform}
+  \begin{featurepoints}
+    \feature{Input and storage}{Owners submit records through a mobile-friendly web app. Javeriana keeps each firm's case separate in PostgreSQL.}
+    \feature{AI model}{The app would call a frontier model through OpenAI's API to interpret records. Here it groups requests and flags unclear comments. The model version is undecided.}
+    \feature{Review and decision}{The owner and mentor check each group against the comments.\\
+      Code counts the requests. The owner chooses what to test.}
+  \end{featurepoints}
 \end{frame}
 
-% 6. Evaluation distinguishes technical, product, and economic outcomes.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{6}{EVALUATION}{We test the tool and measure people's outcomes}
-  \txt{1.3}{4.9}{13.2}{22}{Blue}{\bfseries BEFORE DEPLOYMENT}
-  \txt{16.8}{4.9}{13.2}{22}{Blue}{\bfseries DURING THE PILOT}
-  \txt{1.3}{6.5}{13.2}{24}{Navy}{Extraction and calculations\par Reliable sources and advice\par Privacy and access checks}
-  \txt{16.8}{6.5}{13.2}{24}{Navy}{Task completion and skills\par Business operating surplus\par Owner and worker earnings}
-  \txt{1.3}{11.7}{23.1}{25}{Blue}{Baseline + follow-up + a feasible comparison}
-  \txt{1.3}{13.6}{23.1}{23}{Navy}{Human review guides improvements between cohorts.}
-  \sources{Evaluation plan. Before-and-after changes alone do not establish causal impact.}
-\end{tikzpicture}
-\end{frame}
-
-% 7. Institutional readiness is distinct from readiness of the new software.
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]
-  \base{7}{CAPACITY AND PURPOSE}{The pilot will test a service for skills and earnings}
-  \txt{1.3}{4.8}{12.5}{23}{Blue}{\bfseries CAOBA}
-  \txt{14.0}{4.8}{16.0}{23}{Navy}{AI development and training}
-  \txt{1.3}{6.4}{12.5}{23}{Blue}{\bfseries Accounting Advisory Service}
-  \txt{14.0}{6.4}{16.0}{23}{Navy}{Professional business mentoring}
-  \txt{1.3}{8.0}{12.5}{23}{Blue}{\bfseries Center for Competitiveness}
-  \txt{14.0}{8.0}{16.0}{23}{Navy}{Economic evaluation}
-  \txt{1.3}{9.6}{12.5}{23}{Blue}{\bfseries Bogotá's Secretariat}
-  \txt{14.0}{9.6}{16.0}{23}{Navy}{Public-service integration}
-  \txt{1.3}{12.0}{23.1}{28}{Navy}{\bfseries 120 businesses across four cohorts}
-  \txt{1.3}{13.9}{23.1}{23}{Navy}{An estimated 360 owners and workers.}
-  \sources{Proposed scope. Prior institutional experience supports development; the integrated AI mentor remains to be built.}
-\end{tikzpicture}
+\subsection{What has been tested and what we will test}
+\begin{frame}[t]{What has been tested and what we will test}
+  \framesubtitle{The new tools are at the design stage. CAOBALAB is a candidate for reuse.}
+  \vspace{.4mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.46\textwidth}\raggedright
+      {\large\bfseries\color{cjcblue}What exists today\par}\vspace{.9mm}
+      \begin{itemize}\setlength{\itemsep}{1.7mm}
+        \item {\normalsize CAOBA's \href{https://www.alianzacaoba.co/copia-de-mejorado-coeficiente-analiti-1}{Coeficiente Analítico}
+          reports on each firm's data capabilities and suggests improvements.\par}
+        \item {\normalsize Its \href{https://www.alianzacaoba.co/aprendizaje}{Ruta de Aprendizaje}
+          offers 22 courses on data and technology.\par}
+        \item {\normalsize In its demo, \href{https://caobalab.co/}{CAOBALAB} accepts a file, runs a model and shows the result.\par}
+      \end{itemize}
+    \end{column}
+    \begin{column}{.50\textwidth}\raggedright
+      {\large\bfseries\color{cjcblue}What we will test\par}\vspace{.9mm}
+      \begin{itemize}\setlength{\itemsep}{1.7mm}
+        \item {\normalsize\textbf{Accuracy.} Compare the tool's groups and counts with advisers' answers, first on fictitious cases, then on authorized records.\par}
+        \item {\normalsize\textbf{Independent use.} Can a new user choose a change and point to the comments behind it without help?\par}
+      \end{itemize}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \end{document}
