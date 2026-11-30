@@ -39,6 +39,12 @@
 \urlstyle{same}
 \newcommand{\cjcbar}{\textcolor{cjcyellow}{\rule{.18\textwidth}{1.6pt}}\hspace{.3em}%
   \textcolor{cjcblue}{\rule{.72\textwidth}{1.6pt}}}
+% Four stages of the six-month mentoring cycle on the demonstration slide.
+\newcommand{\cohortstep}[3]{%
+  \pgftext[at=\pgfpoint{#1}{14mm}]{%
+    \parbox{29mm}{\centering\normalsize\bfseries #2\\#3}}}
+\newcommand{\cohortarrow}[2]{%
+  \pgfpathmoveto{\pgfpoint{#1}{14mm}}\pgfpathlineto{\pgfpoint{#2}{14mm}}\pgfusepath{stroke}}
 \begin{document}
 \setbeamerfont{frametitle}{size=\Large,series=\bfseries}
 \section{Presentation}
@@ -94,27 +100,32 @@
 
 \subsection{Demonstration}
 \begin{frame}[t,label=demonstration]{Demonstration}
-  \vspace{.6mm}
-  \begin{talkpoints}
-    \item Owners organize their records with Javeriana's \href{https://www.javeriana.edu.co/consultorio-contable/laboratorio}{accounting clinic}.
-    \item With consent, mentors identify needs using Bogotá's \href{https://desarrolloeconomico.gov.co/dime/}{DIME assessment}.
-  \end{talkpoints}
-  \vspace{1.6mm}
-  {\centering\normalsize
-    \begin{tabular}{@{}p{.48\textwidth}@{\hspace{4mm}}p{.40\textwidth}@{}}
-      \toprule
-      \textbf{Fictitious customer comments} & \textbf{Proposed tool output} \\
-      \midrule
-      ``I need a smaller size.''\newline ``Could you make it smaller?''
-        & 2 requests for a smaller size \\[1mm]
-      ``I'd like another color.'' & 1 request for another color \\
-      \bottomrule
-    \end{tabular}\par}
-  \vspace{1.3mm}
-  \begin{talkpoints}
-    \item With a mentor, the owner uses the counts to choose a smaller size to test.
-    \item In three six-month cycles, owners help adapt the tool to shared needs.
-    \item The next cohort tests each revision before wider use.
+  \vspace{1mm}
+  \begin{pgfpicture}
+    \pgfpathrectangle{\pgfpointorigin}{\pgfpoint{\textwidth}{19mm}}
+    \pgfusepath{use as bounding box}
+    \pgfsetstrokecolor{cjcblue}\pgfsetlinewidth{.8pt}\pgfsetarrowsend{to}
+    \cohortstep{15mm}{Enroll and}{assess needs}
+    \cohortstep{53mm}{Use a tool}{with a mentor}
+    \cohortstep{91mm}{Adapt tools to}{shared needs}
+    \cohortstep{129mm}{Retest before}{wider use}
+    \cohortarrow{30mm}{36mm}
+    \cohortarrow{68mm}{74mm}
+    \cohortarrow{106mm}{112mm}
+    \pgfpathmoveto{\pgfpoint{129mm}{8.5mm}}
+    \pgfpathlineto{\pgfpoint{129mm}{3mm}}
+    \pgfpathlineto{\pgfpoint{15mm}{3mm}}
+    \pgfpathlineto{\pgfpoint{15mm}{8.5mm}}
+    \pgfusepath{stroke}
+    \pgftext[at=\pgfpoint{72mm}{3mm}]{\colorbox{white}{\small\color{cjcblue}%
+      Repeat over three six-month development cycles}}
+  \end{pgfpicture}\par
+  \vspace{2.2mm}
+  \begin{talkpoints}[.77\textwidth]
+    \item Mentors assess needs using authorized \href{https://desarrolloeconomico.gov.co/dime/}{DIME data} and records prepared with the \href{https://www.javeriana.edu.co/consultorio-contable/laboratorio}{accounting clinic}.
+    \item Tasks may cover finance, marketing, product improvement or formalization.
+    \item The tool would flag missing information and explain options based on the owner's records.
+    \item The owner reviews the options with a mentor and decides what to try.
   \end{talkpoints}
 \end{frame}
 
@@ -122,23 +133,24 @@
 \begin{frame}[t]{Technical architecture and AI models}
   \vspace{2mm}
   \begin{talkpoints}
-    \item Owners would submit records through a mobile web app shared by three or four reusable tools.
-    \item Javeriana would keep each business's records separate in PostgreSQL.
-    \item Through OpenAI's API, a frontier model would group similar customer comments and flag unclear requests.
-    \item The app would count requests after the owner checks each group against the comments.
-    \item CAOBA would test the models on records in Colombian Spanish before choosing a version.
+    \item CAOBA would develop an initial portfolio of three to four tools for shared business needs.
+    \item A mobile web app would accept records that Javeriana stores separately for each business in PostgreSQL.
+    \item Through OpenAI's API, a frontier model would interpret records, flag gaps and explain options.
+    \item Tested software would calculate indicators from verified figures.
+    \item The specific model version has yet to be selected.
   \end{talkpoints}
 \end{frame}
 
 \subsection{What has been tested and what we will test}
 \begin{frame}[t]{What has been tested and what we will test}
-  \vspace{2mm}
+  \vspace{.1mm}
   \begin{talkpoints}
     \item CAOBA's \href{https://www.alianzacaoba.co/copia-de-mejorado-coeficiente-analiti-1}{Coeficiente Analítico} assesses data capabilities and its \href{https://www.alianzacaoba.co/aprendizaje}{Ruta de Aprendizaje} offers 22 courses.
-    \item \href{https://caobalab.co/}{CAOBALAB} already accepts a file, runs a model and displays the result.
-    \item The tool for customer comments is still a concept and could run on CAOBALAB.
-    \item We will compare the tool's groups and counts with advisers' results, first on fictitious comments, then on authorized records.
-    \item We will test whether new owners can independently use the comments to choose and justify a product change.
+    \item \href{https://caobalab.co/}{CAOBALAB} hosts existing models and could host the pilot tools.
+    \item CAOBA has tested sector-specific proofs of concept.
+    \item The proposed mentoring tools are at the concept stage.
+    \item We will compare the tools' answers with advisers' assessments on simulated cases, then on authorized records.
+    \item Owners and workers will test whether the explanations help them complete a business task.
   \end{talkpoints}
 \end{frame}
 
